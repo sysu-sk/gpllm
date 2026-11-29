@@ -283,3 +283,73 @@ if __name__ == "__main__":
     fig_operators()
     fig_results()
     fig_decile()
+
+
+# ------------------------------------------------------------- Fig 6: review flow
+def fig_review():
+    fig, ax = plt.subplots(figsize=(7.0, 2.6))
+    ax.set_xlim(0, 10); ax.set_ylim(0.6, 5.0); ax.axis("off")
+    ax.set_position([0, 0, 1, 1])
+
+    steps = [(0.20, "expression", "rank(x1) \u00d7 \u22121.5"),
+             (2.65, "verbalise", "one sentence, no jargon"),
+             (5.10, "retrieve", "operator dictionary + literature"),
+             (7.55, "score", "five dimensions, three samples")]
+    w, h, y = 2.25, 1.35, 2.70
+    for x, t, sub in steps:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.10",
+                                    fc="white", ec=INK, lw=0.7, zorder=3))
+        ax.text(x + w / 2, y + 0.90, t, ha="center", fontsize=8.2, color=INK)
+        ax.text(x + w / 2, y + 0.42, sub, ha="center", fontsize=6.2, color=GREY)
+
+    for x in (2.47, 4.92, 7.37):
+        ax.annotate("", xy=(x + 0.16, y + 0.68), xytext=(x - 0.02, y + 0.68),
+                    arrowprops=dict(arrowstyle="-|>", lw=0.7, color=INK, mutation_scale=5.5))
+
+    # feedback: score -> expression, routed underneath
+    ax.plot([8.67, 8.67, 1.33, 1.33], [y, 1.95, 1.95, y], color=RED, lw=0.8, ls=(0, (3, 2)))
+    ax.annotate("", xy=(1.33, y), xytext=(1.33, 2.07),
+                arrowprops=dict(arrowstyle="-|>", lw=0.8, color=RED, mutation_scale=6,
+                                linestyle=(0, (3, 2))))
+    ax.text(5.0, 1.55, "accepted \u2192 library        rejected \u2192 correlation penalty",
+            fontsize=6.4, color=RED, ha="center")
+
+    ax.text(8.67, y + h + 0.22, "logic \u00b7 snooping \u00b7 complexity \u00b7 novelty \u00b7 robustness",
+            fontsize=6.0, color=GREY, ha="right")
+    save(fig, "fig6_review")
+
+
+# ---------------------------------------------------------- Fig 7: split protocol
+def fig_protocol():
+    fig, ax = plt.subplots(figsize=(7.0, 2.5))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 4.2); ax.axis("off")
+    ax.set_position([0, 0, 1, 1])
+
+    spans = [(0.4, 4.4, "train", LIGHT, "fit expressions"),
+             (4.4, 5.0, "embargo", "#EFEFEA", ""),
+             (5.0, 7.0, "validation", LIGHT, "early stop"),
+             (7.0, 7.6, "embargo", "#EFEFEA", ""),
+             (7.6, 9.6, "test", "#E8EEF3", "report once")]
+    for x1, x2, name, col, note in spans:
+        ax.add_patch(FancyBboxPatch((x1, 2.05), x2 - x1, 1.05,
+                                    boxstyle="round,pad=0.01,rounding_size=0.06",
+                                    fc=col, ec=INK, lw=0.6, zorder=3))
+        if name == "embargo":
+            ax.text((x1 + x2) / 2, 2.57, name, ha="center", va="center", rotation=90,
+                    fontsize=6.0, color=INK)
+        else:
+            ax.text((x1 + x2) / 2, 2.80, name, ha="center", fontsize=7.4, color=INK)
+            ax.text((x1 + x2) / 2, 2.35, note, ha="center", fontsize=6.0, color=GREY)
+
+    ax.annotate("", xy=(9.6, 1.75), xytext=(0.4, 1.75),
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, color=GREY, mutation_scale=5))
+
+    for x, lab in [(0.4, "T₀"), (4.4, "+6m"), (5.0, "+7m"), (7.0, "+18m"), (7.6, "+19m"), (9.6, "+30m")]:
+        ax.plot([x, x], [1.68, 1.82], color=GREY, lw=0.5)
+        ax.text(x, 1.42, lab, ha="center", fontsize=5.8, color=GREY)
+
+    ax.text(5.0, 3.55, "one pass, three segments, two purges — no window straddles a boundary",
+            fontsize=6.4, color=GREY, ha="center")
+    ax.text(5.0, 0.85, "the test segment is read once: any later change to the search invalidates it "
+                       "and requires a new hold-out", fontsize=6.0, color=RED, ha="center")
+    save(fig, "fig7_protocol")

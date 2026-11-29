@@ -58,20 +58,65 @@ IC-weighted composite signal, then a constrained mean–variance solve on a Ledo
 
 ## Results (controlled simulation)
 
-The evaluation panel is **synthetic by construction**: a known nonlinear factor is implanted, so *recovery* can be measured instead of assumed.
+The evaluation panel is **synthetic by construction**: a known nonlinear factor is implanted, so
+*recovery* can be measured instead of assumed. Its test |RankIC| is 0.1182 — the ceiling of the task.
 
-| configuration | test \|RankIC\| | mean nodes | library corr. |
-|---|---|---|---|
-| GP base | 0.0934 | 13.7 | 0.27 |
-| **GP-LLM (full)** | **0.1122** | **3.7** | **0.24** |
-| − review | 0.0947 | 13.2 | 0.26 |
-| − correlation penalty | 0.0961 | 12.4 | 0.27 |
+| configuration | train \|IC\| | test \|IC\| | nodes | recovery | lib. corr |
+|---|---|---|---|---|
+| GP-Base | 0.0992 | 0.0934 | 13.7 | 0.62 | 0.27 |
+| GP-Pars (complexity only) | 0.0985 | 0.0949 | 3.3 | 0.68 | 0.24 |
+| GP-Pars + size-fair | 0.0956 | 0.0898 | 3.0 | 0.53 | 0.27 |
+| **GP-LLM (full)** | **0.1172** | **0.1122** | **3.7** | **0.75** | **0.24** |
+| random search | 0.1045 | 0.0978 | 11.0 | 0.50 | — |
+
+Three things the table says that the headline number does not:
+
+- **Parsimony is nearly free.** The complexity penalty takes 13.7 nodes to 3.3 for +0.0015 test IC.
+- **Size-fair alone hurts** (0.0898, recovery 0.53). It pays off only inside the full loop, where the
+  review keeps useful structures alive long enough to be assembled.
+- **Recovery is the honest metric.** The full system recovers 0.75 of the implanted factor's
+  cross-sectional structure; random search reaches 0.50 with three times the nodes.
 
 ![results](assets/fig4_results.png)
 
+Decile spreads are monotone from −12.9 bp (D1) to +26.3 bp (D10), a long–short of **61.0 bp/day**
+before costs; |RankIC| decays from 0.061 at `h = 1` to 0.011 at `h = 20`, a half-life of about one
+week. That decay, not the headline IC, sets the rebalancing frequency.
+
 ![decile](assets/fig5_decile.png)
 
-**What these numbers are not.** They come from a controlled panel with an implanted signal and no trading costs. They say that the search recovers real structure with fewer nodes and less duplication. They do **not** say the resulting strategy is investable. The live protocol (universe, splits, cost model) is specified in the companion paper and has not been executed here.
+**What these numbers are not.** They come from a controlled panel with an implanted signal and no
+trading costs. They say that the search recovers real structure with fewer nodes and less
+duplication. They do **not** say the resulting strategy is investable. The live protocol (universe,
+splits, cost model) is specified in [docs/experiments.md](docs/experiments.md) and has not been
+executed here.
+
+### The portfolio result is a negative one
+
+Shrinkage cut the covariance condition number from `~10^18` to **451** (`δ = 0.376`), and the two
+optimisers still produced identical performance: Sharpe 7.25 (sample Σ) versus 7.23 (LW Σ), against
+13.58 for equal weight. With an 8% cap the solution sits on the constraint boundary, so the
+covariance estimate stops mattering — and both variants collapse effective holdings from 75 to 15.8.
+This reproduces DeMiguel et al.: when `μ` is estimated, the optimiser amplifies its error. Shrinkage
+buys a stable risk decomposition, not a better Sharpe.
+
+---
+
+## Documentation
+
+| note | what is in it |
+|---|---|
+| [docs/method.md](docs/method.md) | fitness, operators, review protocol, allocation maths, complexity |
+| [docs/experiments.md](docs/experiments.md) | panel, splits, ablation, decile, decay, hyperparameters, threats |
+| [docs/related-work.md](docs/related-work.md) | operator systems, fitness choices, bloat control, efficiency, LLM literature |
+| [docs/engineering.md](docs/engineering.md) | RPN representation, size-fair crossover, numerical guards, speed, tests |
+
+![review](assets/fig6_review.png)
+
+The review gate sits *after* the statistical screen and feeds back through the correlation penalty
+rather than through the fitness function — see [docs/method.md §4](docs/method.md).
+
+![protocol](assets/fig7_protocol.png)
 
 ---
 
@@ -131,7 +176,9 @@ gpllm/
 │   ├── portfolio.py   # Ledoit–Wolf shrinkage, projected-gradient MVO
 │   └── data.py        # synthetic panel with an implanted factor
 ├── examples/run_demo.py
+├── docs/              # method, experiments, related work, engineering notes
 ├── assets/            # figures + the script that draws them
+├── references.bib     # 27 entries, the literature this builds on
 └── tests/
 ```
 
@@ -154,6 +201,12 @@ gpllm/
 - [ ] parquet loader for panels that outgrow memory
 
 ---
+
+## References
+
+The bibliography behind everything above — operator systems, fitness choices, bloat control,
+LLM-as-judge, shrinkage and the 1/N result — is in [`references.bib`](references.bib), 27 entries in
+BibTeX. Inline citations in the docs use the same keys.
 
 ## Citation
 
