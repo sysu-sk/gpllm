@@ -353,3 +353,69 @@ def fig_protocol():
     ax.text(5.0, 0.85, "the test segment is read once: any later change to the search invalidates it "
                        "and requires a new hold-out", fontsize=6.0, color=RED, ha="center")
     save(fig, "fig7_protocol")
+
+
+# --------------------------------------------------- Fig 8: search-side strategies
+def fig_strategies():
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7),
+                             gridspec_kw={"width_ratios": [1.15, 1]})
+    for ax in axes:
+        ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+
+    # (a) beam search
+    ax = axes[0]
+    levels = {0: [(1.4, 5.0)], 1: [(4.3, 7.0), (4.3, 5.0), (4.3, 3.0)],
+              2: [(7.2, 6.6), (7.2, 5.0)]}
+    for x, y in levels[0]:
+        ax.add_patch(FancyBboxPatch((x - 0.55, y - 0.42), 1.10, 0.84,
+                                    boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc="white", ec=INK, lw=0.6, zorder=4))
+    for x, y in levels[1]:
+        ax.add_patch(FancyBboxPatch((x - 0.55, y - 0.42), 1.10, 0.84,
+                                    boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc="white", ec=INK, lw=0.6, zorder=4))
+    for x, y in levels[2]:
+        ax.add_patch(FancyBboxPatch((x - 0.55, y - 0.42), 1.10, 0.84,
+                                    boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc="white", ec=INK, lw=0.6, zorder=4))
+    # pruned candidate
+    ax.plot([4.02, 4.58], [2.72, 3.28], color="#A8A8A8", lw=0.8, zorder=6)
+    ax.plot([4.58, 4.02], [2.72, 3.28], color="#A8A8A8", lw=0.8, zorder=6)
+
+    for (x1, y1) in levels[0]:
+        for (x2, y2) in levels[1]:
+            ax.plot([x1 + 0.55, x2 - 0.55], [y1, y2], color="#C9C9C9", lw=0.4, zorder=2)
+    for (x1, y1) in levels[1][:2]:
+        for (x2, y2) in levels[2]:
+            ax.plot([x1 + 0.55, x2 - 0.55], [y1, y2], color="#C9C9C9", lw=0.4, zorder=2)
+
+    ax.text(1.4, 3.85, "step 1", fontsize=6.2, color=GREY, ha="center")
+    ax.text(4.3, 3.85, "step 2", fontsize=6.2, color=GREY, ha="center")
+    ax.text(7.2, 3.85, "step 3", fontsize=6.2, color=GREY, ha="center")
+    ax.text(4.3, 2.16, "pruned", fontsize=6.0, color="#8A8A8A", ha="center")
+    ax.set_title("(a) beam search: keep the top k per step", fontsize=6.8, pad=2)
+
+    # (b) family competition and crowding
+    ax = axes[1]
+    rows = [(6.6, "parent", 0.081), (4.4, "child A", 0.091), (2.2, "child B", 0.074)]
+    for y, name, fit in rows:
+        ax.add_patch(FancyBboxPatch((0.7, y - 0.52), 3.1, 1.04,
+                                    boxstyle="round,pad=0.02,rounding_size=0.08",
+                                    fc="white", ec=INK, lw=0.55, zorder=4))
+        ax.text(2.25, y + 0.16, name, ha="center", fontsize=6.4, zorder=5)
+        ax.text(2.25, y - 0.24, f"fit {fit:.3f}", ha="center", fontsize=6.0, color=GREY, zorder=5)
+    ax.annotate("", xy=(4.15, 4.40), xytext=(3.85, 4.40),
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, color=RED, mutation_scale=5))
+    ax.text(4.35, 4.55, "replaces", fontsize=6.0, color=RED)
+    ax.text(4.35, 2.10, "discarded", fontsize=6.0, color=GREY)
+
+    ax.add_patch(FancyBboxPatch((5.5, 6.05), 3.9, 1.10, boxstyle="round,pad=0.02,rounding_size=0.08",
+                                fc=LIGHT, ec=GREY, lw=0.5, zorder=4))
+    ax.text(7.45, 6.72, "similar pair", fontsize=6.2, color=INK, ha="center", zorder=6)
+    ax.text(7.45, 6.30, "keep the fitter, drop the twin", fontsize=5.9, color=GREY, ha="center", zorder=6)
+    ax.text(5.0, 0.75, "size stays fixed; what changes is which structures survive",
+            fontsize=6.0, color=GREY, ha="center")
+    ax.set_title("(b) family competition and crowding", fontsize=6.8, pad=2)
+
+    fig.subplots_adjust(wspace=0.06, left=0.01, right=0.99, top=0.88, bottom=0.04)
+    save(fig, "fig8_strategies")

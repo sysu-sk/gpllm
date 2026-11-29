@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T20:06:55.359553</dc:date>
+    <dc:date>2026-11-29T21:58:02.217070</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -32,17 +32,17 @@ z
    <g id="line2d_1">
     <path d="M 415.98 176.013134 
 L 415.98 27.069851 
-" clip-path="url(#pf478ac6e32)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
+" clip-path="url(#pd321e95172)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
    </g>
    <g id="line2d_2">
     <path d="M 415.98 27.069851 
 L 37.728 27.069851 
-" clip-path="url(#pf478ac6e32)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
+" clip-path="url(#pd321e95172)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
    </g>
    <g id="line2d_3">
     <path d="M 37.728 27.069851 
 L 37.728 139.260896 
-" clip-path="url(#pf478ac6e32)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
+" clip-path="url(#pd321e95172)" style="fill: none; stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #b03a2e; stroke-width: 0.8"/>
    </g>
    <g id="patch_2">
     <path d="M 63.432 96.705672 
@@ -55,7 +55,7 @@ Q 58.392 41.577313 58.392 46.413134
 L 58.392 91.869851 
 Q 58.392 96.705672 63.432 96.705672 
 z
-" clip-path="url(#pf478ac6e32)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pd321e95172)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Data &amp; operator library -->
@@ -481,7 +481,7 @@ Q 58.392 111.696716 58.392 116.532537
 L 58.392 161.989254 
 Q 58.392 166.825075 63.432 166.825075 
 z
-" clip-path="url(#pf478ac6e32)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pd321e95172)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <!-- Generation (genetic programming) -->
@@ -794,7 +794,7 @@ Q 58.392 181.816119 58.392 186.65194
 L 58.392 232.108657 
 Q 58.392 236.944478 63.432 236.944478 
 z
-" clip-path="url(#pf478ac6e32)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pd321e95172)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_5">
     <!-- Review (large language model) -->
@@ -932,7 +932,7 @@ Q 58.392 251.935522 58.392 256.771343
 L 58.392 302.22806 
 Q 58.392 307.063881 63.432 307.063881 
 z
-" clip-path="url(#pf478ac6e32)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pd321e95172)" style="fill: #ffffff; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_7">
     <!-- Allocation -->
@@ -1192,7 +1192,7 @@ Q 360.792 176.013134 360.792 180.848955
 L 360.792 241.780299 
 Q 360.792 246.616119 365.832 246.616119 
 z
-" clip-path="url(#pf478ac6e32)" style="fill: #f2f0ea; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
+" clip-path="url(#pd321e95172)" style="fill: #f2f0ea; stroke: #2b2b2b; stroke-width: 0.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_9">
     <!-- factor -->
@@ -1330,7 +1330,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pf478ac6e32">
+  <clipPath id="pd321e95172">
    <rect x="1.44" y="1.44" width="504" height="324"/>
   </clipPath>
  </defs>

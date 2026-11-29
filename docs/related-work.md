@@ -90,6 +90,8 @@ rather than the quality of single expressions.
 
 ## 4 · Making the search affordable
 
+![search strategies](../assets/fig8_strategies.png)
+
 **Beam search.** Keep the top `k` candidates per generation and expand only those; trades width for
 depth.
 
