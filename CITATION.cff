@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the working paper."
+title: "GP-LLM: Interpretable Alpha Factor Mining with a Language-Model Review Gate"
+authors:
+  - family-names: "<Family>"
+    given-names: "<Given>"
+year: 2026
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/<your-handle>/gpllm"
